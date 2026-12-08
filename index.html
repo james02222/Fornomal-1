@@ -19,6 +19,15 @@
       --redbull: #3671c6;
       --audi: #f50537;
       --bmw: #0066b1;
+      --williams: #00a0de;
+      --lotus: #eab308;
+      --alpine: #ff87bc;
+      --renault: #facc15;
+      --brawn: #a3e635;
+      --aston: #229971;
+      --haas: #b6babd;
+      --vcarb: #6692ff;
+      --cadillac: #d4af37;
       --gold: #f5c542;
       --radius: 14px;
     }
@@ -360,7 +369,7 @@
     /* Brand History Tabs */
     .brand-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
       margin-bottom: 22px;
     }
@@ -587,9 +596,9 @@
         <span>Formula 1 品牌圖鑑與 2026 賽程</span>
       </a>
       <nav>
-        <a href="#gallery" class="active">圖 1–13 實車照</a>
+        <a href="#gallery" class="active">圖 1–22 實車照</a>
         <a href="#encyclopedia">2026 全 11 隊車款圖鑑</a>
-        <a href="#brands">品牌參賽歷史</a>
+        <a href="#brands">14 品牌參賽歷史</a>
         <a href="#calendar">2026 賽程</a>
         <a href="#standings">積分榜</a>
       </nav>
@@ -600,16 +609,16 @@
     <div class="hero">
       <div class="hero-card">
         <div>
-          <div class="eyebrow"><span class="pulse-dot"></span> 2026 FIA 世界一級方程式錦標賽｜實車圖鑑升級版</div>
+          <div class="eyebrow"><span class="pulse-dot"></span> 2026 FIA 世界一級方程式錦標賽｜14 大車隊完全收錄版</div>
           <h1>F1 傳奇品牌演進、<br>2026 全車隊圖鑑與賽程總覽</h1>
           <p>
-            整合圖片 1–13 的六大經典車隊（<strong>Ferrari、McLaren、Mercedes-AMG、Red Bull、Audi、BMW Sauber</strong>），
-            全面收錄 <strong>Wikimedia Commons 實車高畫質照片</strong> 與 <strong>2026 年全 11 支車隊官方車款規格</strong>，
+            完整整合 <strong>2026 全 11 支現役車隊</strong> 與 <strong>Williams、Team Lotus、Renault、Brawn GP、BMW Sauber</strong> 等傳奇品牌，
+            共收錄 <strong>22 張 Wikimedia Commons 實車高畫質照片</strong> 與 <strong>14 大品牌參賽史料</strong>，
             點擊任意賽車照片即可放大檢視細節。
           </p>
           <div class="cta-row">
-            <a href="#gallery" class="btn btn-primary">查看圖 1–13 實車對照</a>
-            <a href="#encyclopedia" class="btn btn-secondary">2026 全 11 支車隊圖鑑</a>
+            <a href="#gallery" class="btn btn-primary">查看圖 1–22 實車圖鑑</a>
+            <a href="#brands" class="btn btn-secondary">瀏覽 14 隊品牌歷史</a>
           </div>
         </div>
 
@@ -625,9 +634,9 @@
             <div class="stat-sub">709 分｜隊史第 9 座總冠軍</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">本季進度（2026/12/01）</div>
-            <div class="stat-value">22 / 23 站</div>
-            <div class="stat-sub">壓軸站：12/04–06 阿布達比</div>
+            <div class="stat-label">收錄品牌歷史檔案</div>
+            <div class="stat-value">14 支傳奇與現役隊</div>
+            <div class="stat-sub">涵蓋 Williams、Lotus、Brawn GP 等</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">2026 完整車隊圖鑑</div>
@@ -638,22 +647,30 @@
       </div>
     </div>
 
-    <!-- Section 1: 1-13 Photo Gallery -->
+    <!-- Section 1: 1-22 Photo Gallery -->
     <section id="gallery">
       <div class="section-header">
-        <h2>圖片 1–13 品牌對照與網路實車照片</h2>
+        <h2>圖片 1–22 品牌對照與網路實車照片</h2>
         <p class="section-desc">
-          已為每一張圖片自動匹配網路對應車型實拍照片（來源：Wikimedia Commons CC 授權圖庫；若離線則自動切換為向量塗裝）。點擊照片可開啟大圖檢視。
+          保留原圖 1–13 並擴充 Williams、Lotus、Renault、Brawn GP、Aston Martin、Alpine、Haas、Racing Bulls、Cadillac 等實拍照片（來源：Wikimedia Commons CC 授權圖庫；若離線則自動切換為向量塗裝）。點擊照片可開啟大圖檢視。
         </p>
       </div>
 
       <div class="filter-bar" id="galleryFilters">
-        <button class="filter-btn active" data-filter="all">全部圖片 (13)</button>
+        <button class="filter-btn active" data-filter="all">全部圖片 (22)</button>
         <button class="filter-btn" data-filter="ferrari">Ferrari 法拉利</button>
         <button class="filter-btn" data-filter="mclaren">McLaren 麥拉倫</button>
         <button class="filter-btn" data-filter="mercedes">Mercedes 賓士</button>
         <button class="filter-btn" data-filter="redbull">Red Bull 紅牛</button>
+        <button class="filter-btn" data-filter="williams">Williams 威廉斯</button>
+        <button class="filter-btn" data-filter="lotus">Team Lotus 蓮花</button>
+        <button class="filter-btn" data-filter="alpine">Renault / Alpine</button>
+        <button class="filter-btn" data-filter="aston">Aston Martin</button>
         <button class="filter-btn" data-filter="audi">Audi 奧迪</button>
+        <button class="filter-btn" data-filter="haas">Haas 哈斯</button>
+        <button class="filter-btn" data-filter="vcarb">Racing Bulls</button>
+        <button class="filter-btn" data-filter="cadillac">Cadillac 凱迪拉克</button>
+        <button class="filter-btn" data-filter="brawn">Brawn GP</button>
         <button class="filter-btn" data-filter="bmw">BMW Sauber</button>
       </div>
 
@@ -684,9 +701,9 @@
     <!-- Section 3: Brand History -->
     <section id="brands">
       <div class="section-header">
-        <h2>圖 1–13 核心品牌 F1 參賽歷史紀錄</h2>
+        <h2>14 大核心與傳奇品牌 F1 參賽歷史紀錄</h2>
         <p class="section-desc">
-          點擊下方車隊切換，深入閱讀圖片 1–13 所涵蓋之六大品牌在 F1 歷史上的奪冠紀錄與關鍵年代。
+          點擊下方車隊切換，深入閱讀涵蓋現役 11 隊與 BMW Sauber、Team Lotus、Brawn GP 等歷史傳奇品牌在 F1 史上的奪冠紀錄與關鍵年代。
         </p>
       </div>
       <div class="brand-tabs" id="brandTabs"></div>
@@ -887,6 +904,78 @@
         metaLeft: "車手：Heidfeld / Kubica", metaRight: "底盤：F1.08",
         imgUrl: "https://upload.wikimedia.org/wikipedia/commons/0/0a/Andy_Priaulx_BMW_Sauber_F1-08_Brands_Hatch_WTCC08-3266.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
         svg: makeCarSVG("#f8fafc", "#1e3a8a", "#0066b1", "F1.08")
+      },
+      {
+        num: "圖 14", team: "williams", teamName: "Williams Racing", color: "var(--williams)", era: "1992 主動懸吊神車",
+        title: "Williams FW14B（#5 Nigel Mansell）",
+        desc: "由 Adrian Newey 設計的 1992 年傳奇戰車，搭載主動式懸吊與 Renault V10 引擎，助 Nigel Mansell 豪取單季 9 勝封王。",
+        metaLeft: "車手：N. Mansell #5", metaRight: "底盤：FW14B",
+        imgUrl: "https://upload.wikimedia.org/wikipedia/commons/3/33/Williams_FW14B.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        svg: makeCarSVG("#1d4ed8", "#ffffff", "#facc15", "FW14B")
+      },
+      {
+        num: "圖 15", team: "lotus", teamName: "Team Lotus", color: "var(--lotus)", era: "1970–1975 經典",
+        title: "Lotus 72E JPS（黑金傳奇塗裝）",
+        desc: "Colin Chapman 打造的最具代表性 F1 賽車之一，採用楔形車鼻與側置散熱器，黑金塗裝並贏得 3 座車隊總冠軍。",
+        metaLeft: "車手：Fittipaldi / Peterson", metaRight: "底盤：Lotus 72E",
+        imgUrl: "https://upload.wikimedia.org/wikipedia/commons/1/12/Lotus_72_JPS.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        svg: makeCarSVG("#111827", "#1f2937", "#eab308", "72E")
+      },
+      {
+        num: "圖 16", team: "alpine", teamName: "Renault F1 Team", color: "var(--renault)", era: "2005 冠軍戰車",
+        title: "Renault R25（#5 Fernando Alonso）",
+        desc: "搭載高轉速自然進氣 V10 引擎與標誌性藍黃塗裝，終結法拉利五連霸王朝，助 Alonso 奪得生涯首座世界冠軍。",
+        metaLeft: "車手：F. Alonso #5", metaRight: "底盤：R25",
+        imgUrl: "https://upload.wikimedia.org/wikipedia/commons/e/ed/Renault_R25_Display_Car.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        svg: makeCarSVG("#38bdf8", "#1e3a8a", "#facc15", "R25")
+      },
+      {
+        num: "圖 17", team: "brawn", teamName: "Brawn GP", color: "var(--brawn)", era: "2009 奇蹟單季雙冠",
+        title: "Brawn BGP 001（#22 Jenson Button）",
+        desc: "F1 史上最不可思議的傳奇故事：僅出賽 2009 一個賽季便憑藉雙層擴散器開季連勝，奪下車隊與車手雙料冠軍。",
+        metaLeft: "車手：J. Button #22", metaRight: "底盤：BGP 001",
+        imgUrl: "https://upload.wikimedia.org/wikipedia/commons/9/91/Brawn_BGP_001_Goodwood_FOS_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        svg: makeCarSVG("#f8fafc", "#111827", "#a3e635", "BGP001")
+      },
+      {
+        num: "圖 18", team: "aston", teamName: "Aston Martin Aramco", color: "var(--aston)", era: "2026 Honda 時代",
+        title: "Aston Martin AMR26（#14 Fernando Alonso）",
+        desc: "2026 年轉與 Honda 展開獨家廠隊合作，經典英國賽車綠搭配全新流體空力車身，由 Adrian Newey 領軍技術藍圖。",
+        metaLeft: "車手：F. Alonso #14", metaRight: "底盤：AMR26",
+        imgUrl: "https://upload.wikimedia.org/wikipedia/commons/9/9b/2026_Chinese_GP_-_Aston_Martin_-_Fernando_Alonso_-_Qualifying.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        svg: makeCarSVG("#229971", "#064e3b", "#bef264", "AMR26")
+      },
+      {
+        num: "圖 19", team: "alpine", teamName: "BWT Alpine F1 Team", color: "var(--alpine)", era: "2026 Mercedes 動力",
+        title: "Alpine A526（#43 Franco Colapinto）",
+        desc: "承襲 Enstone 廠隊血脈的 Alpine 於 2026 年改採 Mercedes 動力單元，粉藍撞色塗裝在場上極具辨識度。",
+        metaLeft: "車手：F. Colapinto #43", metaRight: "底盤：A526",
+        imgUrl: "https://upload.wikimedia.org/wikipedia/commons/c/c7/Alpine_A526_of_Franco_Colapinto_%28028A8049%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        svg: makeCarSVG("#1d4ed8", "#0f172a", "#ff87bc", "A526")
+      },
+      {
+        num: "圖 20", team: "haas", teamName: "TGR Haas F1 Team", color: "var(--haas)", era: "2026 Toyota TGR 合作",
+        title: "Haas VF-26（#31 Esteban Ocon）",
+        desc: "美國車隊 Haas 於 2026 年獲得 Toyota Gazoo Racing (TGR) 深度技術結盟，搭配 Ferrari 動力在中游集團展現強勁韌性。",
+        metaLeft: "車手：E. Ocon #31", metaRight: "底盤：VF-26",
+        imgUrl: "https://upload.wikimedia.org/wikipedia/commons/b/b0/Haas_VF-26_of_Esteban_Ocon_%28028A8071%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        svg: makeCarSVG("#f8fafc", "#111827", "#e10600", "VF-26")
+      },
+      {
+        num: "圖 21", team: "vcarb", teamName: "Visa Cash App Racing Bulls", color: "var(--vcarb)", era: "2026 中游領跑者",
+        title: "Racing Bulls VCARB 03（#30 Liam Lawson）",
+        desc: "源自義大利 Faenza（前 Toro Rosso / AlphaTauri）的紅牛二隊，2026 年採用 Red Bull Ford 動力強勢穩居車隊第 5 名。",
+        metaLeft: "車手：L. Lawson #30", metaRight: "底盤：VCARB 03",
+        imgUrl: "https://upload.wikimedia.org/wikipedia/commons/b/b3/RB_VCARB_03_of_Liam_Lawson_%28028A8511%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        svg: makeCarSVG("#f8fafc", "#1e3a8a", "#6692ff", "VCARB03")
+      },
+      {
+        num: "圖 22", team: "cadillac", teamName: "Cadillac F1 Team", color: "var(--cadillac)", era: "2026 全新第 11 隊",
+        title: "Cadillac MAC-26（#11 Sergio Pérez）",
+        desc: "General Motors 集團正式進軍 F1，成為 2026 年第 11 支全新廠隊，並找來 Pérez 與 Bottas 兩位資深勝場車手領軍開荒。",
+        metaLeft: "車手：S. Pérez #11", metaRight: "底盤：MAC-26",
+        imgUrl: "https://upload.wikimedia.org/wikipedia/commons/1/15/Cadillac_MAC-26_of_Sergio_P%C3%A9rez_%28028A8062%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        svg: makeCarSVG("#111827", "#1e293b", "#d4af37", "MAC-26")
       }
     ];
 
@@ -1051,6 +1140,57 @@
         ]
       },
       {
+        id: "williams", name: "Atlassian Williams Racing", cnName: "威廉斯車隊", color: "#00a0de", tag: "圖 14 & 2026 FW48",
+        debut: "1977 西班牙站",
+        summary: "由 Frank Williams 與 Patrick Head 創立的英國傳統豪門，憑藉非汽車製造商的獨立車隊身分在 1980–1997 年間豪取 9 座車隊冠軍，戰績高居史上前三。",
+        kpis: [
+          { num: "9 座", lbl: "車隊世界冠軍（史上並列第三）" },
+          { num: "7 座", lbl: "車手世界冠軍" },
+          { num: "114 勝", lbl: "分站冠軍總數" },
+          { num: "128 次", lbl: "桿位起跑紀錄" }
+        ],
+        timeline: [
+          "<strong>1979–1982：</strong> Clay Regazzoni 奪隊史首勝，Alan Jones（1980）與 Keke Rosberg（1982）封王。",
+          "<strong>1986–1987：</strong> 搭載 Honda 渦輪引擎奪下雙冠，Nelson Piquet 贏得 1987 車手冠軍。",
+          "<strong>1992–1997（圖 14）：</strong> Renault 動力黃金年代，Mansell、Prost、Hill、Villeneuve 接連稱霸。",
+          "<strong>2020–2026：</strong> 由 Dorilton Capital 收購轉型，James Vowles 領軍 Sainz 與 Albon 重塑競爭力。"
+        ]
+      },
+      {
+        id: "lotus", name: "Team Lotus", cnName: "蓮花車隊（歷史傳奇）", color: "#eab308", tag: "圖 15",
+        debut: "1958 摩納哥站（1958–1994）",
+        summary: "由工程鬼才 Colin Chapman 領軍的革新先驅，首創單體橫造車架、定風翼、地面效應與主動懸吊概念，孕育出 Jim Clark、Jochen Rindt 與 Ayrton Senna 等一代車神。",
+        kpis: [
+          { num: "7 座", lbl: "車隊世界冠軍" },
+          { num: "6 座", lbl: "車手世界冠軍" },
+          { num: "74 勝", lbl: "廠隊分站冠軍數" },
+          { num: "1958–94", lbl: "參賽歷史跨度 (491 站)" }
+        ],
+        timeline: [
+          "<strong>1963–1965：</strong> Jim Clark 駕駛 Lotus 25 / 33 完成車隊與車手雙冠王。",
+          "<strong>1968–1970：</strong> Graham Hill 奪冠；1970 年 Jochen Rindt 成為 F1 史上唯一身後追封的世界冠軍。",
+          "<strong>1972–1978（圖 15）：</strong> 黑金塗裝 Lotus 72 與地面效應 Lotus 79 稱霸，Fittipaldi 與 Mario Andretti 封王。",
+          "<strong>1985–1987：</strong> 年輕的 Ayrton Senna 為車隊奪下生涯首勝並創下連串經典桿位。"
+        ]
+      },
+      {
+        id: "alpine", name: "Renault / BWT Alpine F1", cnName: "雷諾／阿爾派車隊", color: "#ff87bc", tag: "圖 16, 19",
+        debut: "1977 英國站（2021 更名 Alpine）",
+        summary: "法系 Enstone 廠隊血脈！1977 年率先將渦輪增壓引擎帶入 F1，2005–2006 年以 Renault 廠隊贏得雙冠，2021 年更名 Alpine 後持續於場上奮戰。",
+        kpis: [
+          { num: "2 座", lbl: "車隊世界冠軍 (2005–06)" },
+          { num: "2 座", lbl: "車手世界冠軍 (Alonso)" },
+          { num: "35 勝", lbl: "Renault 廠隊時期勝場" },
+          { num: "12 冠", lbl: "Renault 引擎供應總冠軍" }
+        ],
+        timeline: [
+          "<strong>1977–1985：</strong> 以黃黑 RS01 開創 F1 渦輪引擎革命，1979 法國站奪渦輪時代首勝。",
+          "<strong>2002–2006（圖 16）：</strong> 買下 Benetton 重組廠隊，Alonso 於 2005–2006 連奪兩座世界冠軍。",
+          "<strong>2021–2025：</strong> 更名為 Alpine F1 Team，Esteban Ocon 於 2021 匈牙利站摘下更名後首勝。",
+          "<strong>2026 新局（圖 19）：</strong> 轉為 Mercedes 動力客戶車隊，推出 A526 重返積分榜中上游。"
+        ]
+      },
+      {
         id: "audi", name: "Audi Revolut F1 Team", cnName: "奧迪廠隊", color: "#f50537", tag: "圖 3",
         debut: "2026 澳洲站（承接 Sauber）",
         summary: "承襲 1930 年代 Auto Union 賽車血統，於 2024 年 100% 收購 Sauber 並在 2026 年以完整廠隊及自研 AFR 26 Hybrid 引擎正式進軍 F1。",
@@ -1064,6 +1204,88 @@
           "<strong>2022 年 8 月：</strong> 正式宣布 2026 進軍 F1。",
           "<strong>2024–2025：</strong> 完成 Sauber 全資收購，由 Mattia Binotto 與 Jonathan Wheatley 領軍籌備。",
           "<strong>2026 首秀（圖 3）：</strong> 推出 Audi R26，由 Hülkenberg 與 Bortoleto 穩定搶分。"
+        ]
+      },
+      {
+        id: "aston", name: "Aston Martin Aramco", cnName: "奧斯頓馬丁車隊", color: "#229971", tag: "圖 18",
+        debut: "1959 荷蘭站 / 2021 重返廠隊",
+        summary: "擁有 Jordan、Force India 至 Racing Point 傳奇基地的英國綠軍，2021 年由 Lawrence Stroll 重新冠名廠隊並重金打造銀石新風洞與研發總部。",
+        kpis: [
+          { num: "9 次", lbl: "重返後站上頒獎台" },
+          { num: "2021", lbl: "現代廠隊重返元年" },
+          { num: "Honda", lbl: "2026 獨家廠隊動力夥伴" },
+          { num: "AMR26", lbl: "2026 新世代戰駒" }
+        ],
+        timeline: [
+          "<strong>1959–1960：</strong> 曾以 DBR4 / DBR5 短暫參賽，隨後淡出 F1 專注跑車賽事。",
+          "<strong>2021–2023（圖 18）：</strong> 更名重返 F1，2023 年由 Fernando Alonso 單季豪取 8 次頒獎台驚豔全場。",
+          "<strong>2025–2026：</strong> 迎來設計大師 Adrian Newey 擔任管理技術合夥人，並正式攜手 Honda 啟用 RA626H 動力。"
+        ]
+      },
+      {
+        id: "vcarb", name: "Visa Cash App Racing Bulls", cnName: "紅牛二隊 (Racing Bulls)", color: "#6692ff", tag: "圖 21",
+        debut: "2006 巴林站（前身 Toro Rosso）",
+        summary: "駐紮於義大利 Faenza（原 Minardi 廠房），2006 年起以 Toro Rosso、AlphaTauri 到現今 Racing Bulls 運作，培育出 Vettel、Verstappen 等多位世界冠軍。",
+        kpis: [
+          { num: "2 勝", lbl: "隊史分站勝利 (2008 / 2020)" },
+          { num: "6 次+", lbl: "隊史頒獎台紀錄" },
+          { num: "116 分", lbl: "2026 暫居車隊第 5 名" },
+          { num: "Faenza", lbl: "義大利青年車手搖籃" }
+        ],
+        timeline: [
+          "<strong>2006–2008：</strong> 接手 Minardi 成立 Toro Rosso；2008 年 21 歲的 Vettel 在大雨中的蒙扎奪得桿位與首勝。",
+          "<strong>2015–2019：</strong> Max Verstappen、Carlos Sainz、Pierre Gasly 等黃金世代車手在此發跡。",
+          "<strong>2020–2023：</strong> 更名 AlphaTauri，Pierre Gasly 於 2020 義大利站再為車隊摘下奇蹟一勝。",
+          "<strong>2024–2026（圖 21）：</strong> 轉型為 Racing Bulls，採用 Red Bull Ford 動力成為中游領跑者。"
+        ]
+      },
+      {
+        id: "haas", name: "TGR Haas F1 Team", cnName: "哈斯車隊", color: "#b6babd", tag: "圖 20",
+        debut: "2016 澳洲站",
+        summary: "由 NASCAR 勁旅老闆 Gene Haas 創立的美國車隊，以精簡高效的底盤研發與 Ferrari 技術合作模式站穩 F1，2026 年更獲得 Toyota Gazoo Racing (TGR) 加盟冠名。",
+        kpis: [
+          { num: "1 次", lbl: "F1 桿位 (2022 聖保羅)" },
+          { num: "第 5 名", lbl: "隊史最佳車隊年度 (2018)" },
+          { num: "2016", lbl: "近十年唯一從零建隊之新軍" },
+          { num: "TGR", lbl: "2026 獲 Toyota 技術結盟" }
+        ],
+        timeline: [
+          "<strong>2016 首秀：</strong> 澳洲站首秀即由 Grosjean 奪第 6 名，寫下新車隊驚奇開局。",
+          "<strong>2018 巔峰：</strong> 憑藉快速底盤奪得年度第 5 名，單站最佳成績達第 4 名。",
+          "<strong>2022 亮點：</strong> Kevin Magnussen 在巴西雨戰搶下隊史首座桿位。",
+          "<strong>2025–2026（圖 20）：</strong> 領隊小松禮雄深化與 Toyota TGR 合作，穩定於中游搶分。"
+        ]
+      },
+      {
+        id: "cadillac", name: "Cadillac F1 Team", cnName: "凱迪拉克廠隊", color: "#d4af37", tag: "圖 22",
+        debut: "2026 澳洲站（全新第 11 隊）",
+        summary: "由美國汽車巨頭 General Motors (GM) 與 TWG Motorsport 聯手打造的全新第 11 支車隊，象徵美系豪門正式挑戰全球最高殿堂。",
+        kpis: [
+          { num: "第 11 隊", lbl: "打破十年 10 隊僵局之新軍" },
+          { num: "2026", lbl: "正式參賽首個賽季" },
+          { num: "16 勝", lbl: "雙老將合計 F1 勝場經驗" },
+          { num: "MAC-26", lbl: "凱迪拉克首款 F1 戰車" }
+        ],
+        timeline: [
+          "<strong>2023–2024：</strong> 歷經長達兩年的申請與協商，正式獲 F1 與 FIA 批准於 2026 進軍。",
+          "<strong>2025 籌備：</strong> 簽下經驗老道的 Sergio Pérez 與 Valtteri Bottas 擔任首發雙雄。",
+          "<strong>2026 首秀（圖 22）：</strong> 推出 Cadillac MAC-26，先期搭載 Ferrari 動力累積實戰數據並邁向自研引擎計畫。"
+        ]
+      },
+      {
+        id: "brawn", name: "Brawn GP", cnName: "布朗車隊（奇蹟傳奇）", color: "#a3e635", tag: "圖 17",
+        debut: "2009 澳洲站（僅賽 2009 一季）",
+        summary: "F1 史上最不可思議的灰姑娘傳奇！Honda 於 2008 年底突襲退賽後，Ross Brawn 以象徵性 1 英鎊接手並換裝 Mercedes 引擎，創下參賽唯一一季即包辦雙料總冠軍的神話。",
+        kpis: [
+          { num: "100%", lbl: "參賽賽季奪冠率 (1/1)" },
+          { num: "8 勝", lbl: "17 場比賽奪下 8 勝" },
+          { num: "15 次", lbl: "單季登上頒獎台" },
+          { num: "2009", lbl: "包辦車隊與 Button 車手冠軍" }
+        ],
+        timeline: [
+          "<strong>2009 年 3 月：</strong> Ross Brawn 領軍管理層收購，趕在澳洲站前夕組裝出 BGP 001。",
+          "<strong>開季橫掃（圖 17）：</strong> 憑藉劃時代的「雙層擴散器」，Button 與 Barrichello 在墨爾本包辦 1-2 名，前 7 站贏下 6 場。",
+          "<strong>2009 年 10 月：</strong> 巴西站提前鎖定雙料世界冠軍；年底由 Mercedes 收購，成為日後銀箭王朝的根基。"
         ]
       },
       {
@@ -1153,7 +1375,7 @@
     document.getElementById("lightboxClose").onclick = () => lightbox.classList.remove("open");
     lightbox.onclick = (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); };
 
-    // Render Gallery 1-13
+    // Render Gallery 1-22
     const galleryGrid = document.getElementById("galleryGrid");
     function renderGallery(filter) {
       const items = filter === "all" ? galleryData : galleryData.filter(i => i.team === filter);
