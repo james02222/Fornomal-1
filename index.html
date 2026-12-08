@@ -1,9 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Formula 1 品牌傳奇、2026 車隊圖鑑與賽程全覽</title>
+  <title>Formula 1 品牌傳奇、2026 車隊圖鑑、賽程全覽與賽車模擬器</title>
   <style>
     :root {
       --bg-main: #0b0d12;
@@ -188,12 +189,15 @@
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn:hover { transform: translateY(-2px); }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--f1-red); color: #fff; }
     .btn-secondary { background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border); }
+    .btn-accent { background: rgba(0, 210, 190, 0.16); color: var(--mercedes); border: 1px solid rgba(0, 210, 190, 0.4); }
+    .btn-warn { background: rgba(245, 197, 66, 0.16); color: var(--gold); border: 1px solid rgba(245, 197, 66, 0.4); }
 
     section {
       max-width: 1260px;
@@ -444,6 +448,276 @@
     }
     .timeline-list strong { color: #fff; }
 
+    /* Race Simulator Styles */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.28fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .sim-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .sim-panel h3 {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sim-field {
+      margin-bottom: 16px;
+    }
+
+    .sim-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+      letter-spacing: 0.5px;
+    }
+
+    .sim-select {
+      width: 100%;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .sim-select:focus {
+      border-color: var(--f1-red);
+    }
+
+    .sim-option-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .sim-option-group.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .sim-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .sim-chip:hover { color: #fff; border-color: rgba(255,255,255,0.25); }
+    .sim-chip.active {
+      background: rgba(225, 6, 0, 0.2);
+      border-color: var(--f1-red);
+      color: #fff;
+    }
+
+    .sim-preview-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .sim-preview-top {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .sim-preview-thumb {
+      position: relative;
+      width: 118px;
+      height: 70px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0d1017;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .sim-preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sim-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+    }
+
+    .sim-stat-row {
+      font-size: 0.78rem;
+    }
+
+    .sim-stat-head {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .sim-bar-bg {
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .sim-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Telemetry HUD */
+    .hud-header {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hud-kpi {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .hud-kpi .lbl { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .hud-kpi .val { font-size: 1.35rem; font-weight: 900; margin-top: 2px; color: #fff; }
+
+    .lap-progress-wrap {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .lap-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--f1-red), #ff8000);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .sim-decision-box {
+      display: none;
+      background: rgba(245, 197, 66, 0.12);
+      border: 1px solid rgba(245, 197, 66, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .sim-decision-box.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sim-log {
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      height: 270px;
+      overflow-y: auto;
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .log-entry {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--text-muted);
+    }
+
+    .log-entry.good { border-left-color: #34d399; background: rgba(16, 185, 129, 0.08); }
+    .log-entry.warn { border-left-color: #f5c542; background: rgba(245, 197, 66, 0.08); }
+    .log-entry.bad { border-left-color: #ff6b6b; background: rgba(225, 6, 0, 0.1); }
+    .log-entry.info { border-left-color: #38bdf8; background: rgba(56, 189, 248, 0.08); }
+
+    .sim-result-card {
+      display: none;
+      background: linear-gradient(135deg, rgba(225, 6, 0, 0.14), rgba(0, 210, 190, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .sim-result-card.show { display: block; }
+
+    .sim-result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      font-size: 1.7rem;
+      font-weight: 900;
+      background: var(--bg-main);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .sim-leaderboard-wrap {
+      margin-top: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
     /* Calendar */
     .notice-banner {
       background: rgba(245, 197, 66, 0.1);
@@ -582,8 +856,10 @@
       margin-top: 30px;
     }
 
-    @media (max-width: 900px) {
-      .hero-card, .brand-detail-card { grid-template-columns: 1fr; padding: 24px; }
+    @media (max-width: 960px) {
+      .hero-card, .brand-detail-card, .sim-grid { grid-template-columns: 1fr; padding: 24px; }
+      .hud-header { grid-template-columns: repeat(2, 1fr); }
+      .sim-option-group.cols-4 { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -593,12 +869,13 @@
     <div class="nav-container">
       <a href="#top" class="brand-logo">
         <span class="f1-badge">F1</span>
-        <span>Formula 1 品牌圖鑑與 2026 賽程</span>
+        <span>Formula 1 品牌圖鑑與賽車模擬器</span>
       </a>
       <nav>
-        <a href="#gallery" class="active">圖 1–22 實車照</a>
-        <a href="#encyclopedia">2026 全 11 隊車款圖鑑</a>
-        <a href="#brands">14 品牌參賽歷史</a>
+        <a href="#simulator" class="active">賽車模擬器</a>
+        <a href="#gallery">圖 1–22 實車照</a>
+        <a href="#encyclopedia">2026 全 11 隊車款</a>
+        <a href="#brands">14 品牌歷史</a>
         <a href="#calendar">2026 賽程</a>
         <a href="#standings">積分榜</a>
       </nav>
@@ -609,15 +886,15 @@
     <div class="hero">
       <div class="hero-card">
         <div>
-          <div class="eyebrow"><span class="pulse-dot"></span> 2026 FIA 世界一級方程式錦標賽｜14 大車隊完全收錄版</div>
-          <h1>F1 傳奇品牌演進、<br>2026 全車隊圖鑑與賽程總覽</h1>
+          <div class="eyebrow"><span class="pulse-dot"></span> 2026 FIA 世界一級方程式錦標賽｜圖鑑 × 賽車模擬器</div>
+          <h1>F1 傳奇品牌演進、<br>2026 全車隊圖鑑與實戰模擬</h1>
           <p>
-            完整整合 <strong>2026 全 11 支現役車隊</strong> 與 <strong>Williams、Team Lotus、Renault、Brawn GP、BMW Sauber</strong> 等傳奇品牌，
-            共收錄 <strong>22 張 Wikimedia Commons 實車高畫質照片</strong> 與 <strong>14 大品牌參賽史料</strong>，
-            點擊任意賽車照片即可放大檢視細節。
+            完整整合 <strong>2026 全 11 支現役車隊</strong> 與 <strong>Williams、Lotus、Renault、Brawn GP、BMW Sauber</strong> 等傳奇品牌，
+            並全新搭載 <strong>「F1 賽車模擬器」</strong>：自選戰車、經典賽道、天氣與策略，親身體驗進站攻防並角逐 FIA 積分與 S 級評分！
           </p>
           <div class="cta-row">
-            <a href="#gallery" class="btn btn-primary">查看圖 1–22 實車圖鑑</a>
+            <a href="#simulator" class="btn btn-primary">🏎️ 啟動賽車模擬器</a>
+            <a href="#gallery" class="btn btn-secondary">查看圖 1–22 實車圖鑑</a>
             <a href="#brands" class="btn btn-secondary">瀏覽 14 隊品牌歷史</a>
           </div>
         </div>
@@ -639,13 +916,171 @@
             <div class="stat-sub">涵蓋 Williams、Lotus、Brawn GP 等</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">2026 完整車隊圖鑑</div>
-            <div class="stat-value">11 隊 / 22 席</div>
-            <div class="stat-sub">含新軍 Audi R26 與 Cadillac MAC-26</div>
+            <div class="stat-label">互動賽車模擬器</div>
+            <div class="stat-value">18 車款 × 8 賽道</div>
+            <div class="stat-sub">含突發天氣／安全車策略與計分榜</div>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- Section 0: Interactive F1 Race Simulator -->
+    <section id="simulator">
+      <div class="section-header">
+        <h2>F1 賽車模擬器（情境模擬 × 即時策略 × 計分排行）</h2>
+        <p class="section-desc">
+          挑選你的車隊戰車與經典賽道，設定天候、起跑順位與進攻策略。比賽中會遇到安全車、雨戰換胎與 ERS 超車攻防，完賽後將結算 FIA 積分與模擬戰力評級！
+        </p>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Left Panel: Configuration -->
+        <div class="sim-panel">
+          <h3><span>1. 賽前設定與車輛參數</span><span id="simReadyTag" class="status-pill status-done">待機就緒</span></h3>
+
+          <div class="sim-field">
+            <label class="sim-label" for="simCarSelect">選擇車隊與戰車（現役 2026 ／ 傳奇名車）</label>
+            <select class="sim-select" id="simCarSelect"></select>
+          </div>
+
+          <div class="sim-preview-card" id="simCarPreview"></div>
+
+          <div class="sim-field">
+            <label class="sim-label" for="simCircuitSelect">選擇比賽跑道（8 大經典 F1 賽道）</label>
+            <select class="sim-select" id="simCircuitSelect"></select>
+            <p id="simCircuitDesc" style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;"></p>
+          </div>
+
+          <div class="sim-field">
+            <label class="sim-label">天氣情境</label>
+            <div class="sim-option-group cols-4" id="simWeatherGroup">
+              <button type="button" class="sim-chip active" data-val="dry">☀️ 晴朗乾地</button>
+              <button type="button" class="sim-chip" data-val="windy">💨 強風多雲</button>
+              <button type="button" class="sim-chip" data-val="mixed">🌦️ 突發陣雨</button>
+              <button type="button" class="sim-chip" data-val="wet">🌧️ 暴雨濕地</button>
+            </div>
+          </div>
+
+          <div class="sim-field">
+            <label class="sim-label">起跑順位（影響超車難度與逆襲加分）</label>
+            <div class="sim-option-group cols-4" id="simGridGroup">
+              <button type="button" class="sim-chip" data-val="1">P1 桿位</button>
+              <button type="button" class="sim-chip active" data-val="5">P5 前列</button>
+              <button type="button" class="sim-chip" data-val="10">P10 中游</button>
+              <button type="button" class="sim-chip" data-val="18">P18 逆襲</button>
+            </div>
+          </div>
+
+          <div class="sim-field">
+            <label class="sim-label">車手駕駛風格與輪胎策略</label>
+            <div class="sim-option-group" id="simStrategyGroup">
+              <button type="button" class="sim-chip" data-val="attack">🔥 激進進攻（Soft 軟胎・極速高耗胎）</button>
+              <button type="button" class="sim-chip active" data-val="balanced">⚖️ 平衡穩健（Medium 中性胎・均衡節奏）</button>
+              <button type="button" class="sim-chip" data-val="conserve">🛡️ 保胎長跑（Hard 硬胎・高妥善搶晚進站）</button>
+              <button type="button" class="sim-chip" data-val="gamble">🎲 賭徒策略（配合安全車伺機 Undercut）</button>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary" id="simStartBtn" style="flex:1; justify-content:center;">🏁 燈滅起跑！開始模擬</button>
+            <button type="button" class="btn btn-secondary" id="simFastBtn">⏩ 一鍵完賽</button>
+          </div>
+        </div>
+
+        <!-- Right Panel: Telemetry & Results -->
+        <div class="sim-panel">
+          <h3>
+            <span>2. 賽道遙測中心與實況播報</span>
+            <span id="simLapBadge" style="font-size:0.84rem; color:var(--mercedes);">Lap 0 / 0</span>
+          </h3>
+
+          <div class="hud-header">
+            <div class="hud-kpi">
+              <div class="lbl">目前名次</div>
+              <div class="val" id="hudPos" style="color:var(--gold);">--</div>
+            </div>
+            <div class="hud-kpi">
+              <div class="lbl">輪胎壽命</div>
+              <div class="val" id="hudTyre">100%</div>
+            </div>
+            <div class="hud-kpi">
+              <div class="lbl">ERS 電量</div>
+              <div class="val" id="hudErs" style="color:var(--mercedes);">100%</div>
+            </div>
+            <div class="hud-kpi">
+              <div class="lbl">累積超車</div>
+              <div class="val" id="hudOvertakes">0</div>
+            </div>
+          </div>
+
+          <div class="lap-progress-wrap">
+            <div class="lap-progress-fill" id="simProgressFill"></div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <button type="button" class="btn btn-accent" id="simErsBtn" disabled>⚡ 啟動超車模式 (消耗 30% ERS)</button>
+            <button type="button" class="btn btn-warn" id="simPitBtn" disabled>🔧 主動呼叫進站換胎</button>
+          </div>
+
+          <!-- Mid-race Tactical Decision Box -->
+          <div class="sim-decision-box" id="simDecisionBox">
+            <strong id="simDecisionTitle" style="display:block; color:var(--gold); margin-bottom:6px;">⚠️ 賽事突發情境！請在 4 秒內下達車隊指令：</strong>
+            <p id="simDecisionDesc" style="font-size:0.85rem; color:#fde68a; margin-bottom:10px;"></p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="decisionOptA"></button>
+              <button type="button" class="btn btn-secondary" id="decisionOptB"></button>
+            </div>
+          </div>
+
+          <div class="sim-log" id="simLog">
+            <div class="log-entry info">📡 <strong>Pit Wall 就緒：</strong> 請在左側選擇戰車、跑道與賽事情境，按下「燈滅起跑！」即可開始模擬。</div>
+          </div>
+
+          <!-- Post-Race Score Summary -->
+          <div class="sim-result-card" id="simResultCard">
+            <div class="sim-result-top">
+              <div>
+                <span style="font-size:0.78rem; color:var(--mercedes); font-weight:700; letter-spacing:1px;">方格旗揮動｜完賽結算</span>
+                <h4 id="resHeadline" style="font-size:1.35rem; margin-top:2px;"></h4>
+                <p id="resSub" style="font-size:0.85rem; color:var(--text-muted);"></p>
+              </div>
+              <div style="text-align:center;">
+                <div class="grade-badge" id="resGrade">S</div>
+                <div style="font-size:0.72rem; color:var(--text-muted); margin-top:3px;">車手評級</div>
+              </div>
+            </div>
+            <div class="spec-badges" id="resBreakdown"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator Leaderboard -->
+      <div class="sim-leaderboard-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div>
+            <h3 style="font-size:1.2rem;">🏆 模擬器車手計分排行榜（本機戰績存檔）</h3>
+            <p id="simCareerSummary" style="font-size:0.84rem; color:var(--text-muted); margin-top:3px;">尚未進行模擬賽事。</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="simClearBtn" style="font-size:0.8rem; padding:7px 12px;">🗑️ 清除模擬紀錄</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>場次</th>
+                <th>駕駛車隊與戰車</th>
+                <th>賽道 / 天氣</th>
+                <th>起跑 → 完賽</th>
+                <th>FIA 積分</th>
+                <th>模擬戰力評分</th>
+                <th>評級</th>
+              </tr>
+            </thead>
+            <tbody id="simHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
     <!-- Section 1: 1-22 Photo Gallery -->
     <section id="gallery">
@@ -780,7 +1215,7 @@
   </div>
 
   <footer>
-    <p>Formula 1 品牌圖鑑與 2026 賽程專題｜圖片授權來源：Wikimedia Commons (CC BY / CC BY-SA)</p>
+    <p>Formula 1 品牌圖鑑、2026 賽程專題與賽車模擬器｜圖片授權來源：Wikimedia Commons (CC BY / CC BY-SA)</p>
     <p style="margin-top:5px;">資料基準日：2026 年 12 月 1 日（第 22 站卡達站後）</p>
   </footer>
 
@@ -1359,175 +1794,448 @@
       { pos: 11, name: "Cadillac F1 Team", pts: 0, color: "#d4af37", note: "2026 第 11 隊" }
     ];
 
-    // Lightbox helper
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxTitle = document.getElementById("lightboxTitle");
-    const lightboxSub = document.getElementById("lightboxSub");
+    /* ======================== RACE SIMULATOR DATA & ENGINE ======================== */
+    const simCarsData = [
+      // 2026 Active Grid (11 Cars)
+      { id: "w17", group: "2026 現役戰車", team: "Mercedes-AMG PETRONAS", car: "F1 W17 (#12 Antonelli)", color: "#00d2be", power: 97, aero: 95, ers: 96, reliability: 95, imgUrl: encyclopediaData[0].imgUrl },
+      { id: "sf26", group: "2026 現役戰車", team: "Scuderia Ferrari HP", car: "SF-26 (#16 Leclerc)", color: "#dc0000", power: 95, aero: 93, ers: 92, reliability: 91, imgUrl: encyclopediaData[1].imgUrl },
+      { id: "rb22", group: "2026 現役戰車", team: "Oracle Red Bull Racing", car: "RB22 (#3 Verstappen)", color: "#3671c6", power: 94, aero: 94, ers: 95, reliability: 89, imgUrl: encyclopediaData[2].imgUrl },
+      { id: "mcl40", group: "2026 現役戰車", team: "McLaren Mastercard F1", car: "MCL40 (#1 Norris)", color: "#ff8000", power: 93, aero: 95, ers: 92, reliability: 92, imgUrl: encyclopediaData[3].imgUrl },
+      { id: "vcarb03", group: "2026 現役戰車", team: "Racing Bulls", car: "VCARB 03 (#30 Lawson)", color: "#6692ff", power: 86, aero: 85, ers: 87, reliability: 88, imgUrl: encyclopediaData[4].imgUrl },
+      { id: "a526", group: "2026 現役戰車", team: "BWT Alpine F1 Team", car: "Alpine A526 (#10 Gasly)", color: "#ff87bc", power: 85, aero: 83, ers: 84, reliability: 86, imgUrl: encyclopediaData[5].imgUrl },
+      { id: "vf26", group: "2026 現役戰車", team: "TGR Haas F1 Team", car: "Haas VF-26 (#87 Bearman)", color: "#b6babd", power: 83, aero: 80, ers: 82, reliability: 85, imgUrl: encyclopediaData[6].imgUrl },
+      { id: "r26", group: "2026 現役戰車", team: "Audi Revolut F1 Team", car: "Audi R26 (#27 Hülkenberg)", color: "#f50537", power: 82, aero: 82, ers: 84, reliability: 80, imgUrl: encyclopediaData[7].imgUrl },
+      { id: "fw48", group: "2026 現役戰車", team: "Atlassian Williams", car: "Williams FW48 (#55 Sainz)", color: "#00a0de", power: 84, aero: 79, ers: 81, reliability: 84, imgUrl: encyclopediaData[8].imgUrl },
+      { id: "amr26", group: "2026 現役戰車", team: "Aston Martin Aramco", car: "AMR26 (#14 Alonso)", color: "#229971", power: 78, aero: 83, ers: 79, reliability: 77, imgUrl: encyclopediaData[9].imgUrl },
+      { id: "mac26", group: "2026 現役戰車", team: "Cadillac F1 Team", car: "Cadillac MAC-26 (#11 Pérez)", color: "#d4af37", power: 76, aero: 74, ers: 77, reliability: 79, imgUrl: encyclopediaData[10].imgUrl },
+      // Classic Legends (7 Cars)
+      { id: "f2004", group: "傳奇經典名車", team: "Scuderia Ferrari (2004)", car: "Ferrari F2004 (Schumacher)", color: "#dc0000", power: 99, aero: 96, ers: 85, reliability: 97, imgUrl: galleryData[8].imgUrl },
+      { id: "fw14b", group: "傳奇經典名車", team: "Williams Racing (1992)", car: "Williams FW14B (Mansell)", color: "#00a0de", power: 94, aero: 99, ers: 84, reliability: 86, imgUrl: galleryData[13].imgUrl },
+      { id: "bgp001", group: "傳奇經典名車", team: "Brawn GP (2009)", car: "Brawn BGP 001 (Button)", color: "#a3e635", power: 91, aero: 97, ers: 86, reliability: 94, imgUrl: galleryData[16].imgUrl },
+      { id: "r25", group: "傳奇經典名車", team: "Renault F1 Team (2005)", car: "Renault R25 (Alonso)", color: "#facc15", power: 94, aero: 93, ers: 85, reliability: 92, imgUrl: galleryData[15].imgUrl },
+      { id: "lotus72", group: "傳奇經典名車", team: "Team Lotus (1972)", car: "Lotus 72E JPS (Fittipaldi)", color: "#eab308", power: 89, aero: 90, ers: 72, reliability: 76, imgUrl: galleryData[14].imgUrl },
+      { id: "f108", group: "傳奇經典名車", team: "BMW Sauber (2008)", car: "BMW Sauber F1.08 (Kubica)", color: "#0066b1", power: 90, aero: 89, ers: 82, reliability: 91, imgUrl: galleryData[12].imgUrl },
+      { id: "sf71h", group: "傳奇經典名車", team: "Scuderia Ferrari (2018)", car: "Ferrari SF71H (Vettel)", color: "#dc0000", power: 94, aero: 92, ers: 90, reliability: 89, imgUrl: galleryData[0].imgUrl }
+    ];
 
-    function openLightbox(src, title, sub) {
-      lightboxImg.src = src;
-      lightboxTitle.textContent = title;
-      lightboxSub.textContent = sub;
-      lightbox.classList.add("open");
-    }
+    const simCircuitsData = [
+      { id: "suzuka", name: "鈴鹿賽道 (Suzuka)", country: "日本", laps: 53, powerW: 0.35, aeroW: 0.50, ersW: 0.15, overtakeDiff: 0.85, desc: "高速 S 彎與 130R 考驗頂級空力下壓力與車手節奏，失誤代價極高。" },
+      { id: "monza", name: "蒙扎國家賽道 (Monza)", country: "義大利", laps: 53, powerW: 0.60, aeroW: 0.20, ersW: 0.20, overtakeDiff: 1.25, desc: "速度殿堂！全油門比例極高，引擎動力與 ERS 尾速決定直線超車成敗。" },
+      { id: "monaco", name: "蒙地卡羅街道賽 (Monaco)", country: "摩納哥", laps: 78, powerW: 0.15, aeroW: 0.70, ersW: 0.15, overtakeDiff: 0.50, desc: "極窄街道幾乎難以超車，排位起跑與進站 Undercut 策略就是一切。" },
+      { id: "silverstone", name: "銀石賽道 (Silverstone)", country: "英國", laps: 52, powerW: 0.40, aeroW: 0.45, ersW: 0.15, overtakeDiff: 1.05, desc: "Maggotts-Becketts 高速連彎與直道交錯，最全面檢驗賽車綜合性能。" },
+      { id: "spa", name: "斯帕賽道 (Spa-Francorchamps)", country: "比利時", laps: 44, powerW: 0.48, aeroW: 0.37, ersW: 0.15, overtakeDiff: 1.20, desc: "7 公里高低起伏山林賽道，Kemmel 直道與突發陣雨常創造戲劇性戰局。" },
+      { id: "singapore", name: "濱海灣夜賽 (Marina Bay)", country: "新加坡", laps: 62, powerW: 0.22, aeroW: 0.58, ersW: 0.20, overtakeDiff: 0.78, desc: "高溫高濕街道夜戰，安全車出動率極高，極端考驗妥善率與反應。" },
+      { id: "interlagos", name: "英特拉格斯 (Interlagos)", country: "巴西", laps: 71, powerW: 0.40, aeroW: 0.35, ersW: 0.25, overtakeDiff: 1.30, desc: "逆時針超車聖地！第一彎與長上坡直道隨時上演多車肉搏逆襲。" },
+      { id: "yasmarina", name: "亞斯碼頭 (Yas Marina)", country: "阿布達比", laps: 58, powerW: 0.42, aeroW: 0.38, ersW: 0.20, overtakeDiff: 1.05, desc: "2026 壓軸夜戰賽道，長直道與飯店區低速組合彎考驗出彎牽引力。" }
+    ];
 
-    document.getElementById("lightboxClose").onclick = () => lightbox.classList.remove("open");
-    lightbox.onclick = (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); };
+    const fiaPointsTable = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
+    const weatherLabels = { dry: "☀️ 晴朗乾地", windy: "💨 強風多雲", mixed: "🌦️ 突發陣雨", wet: "🌧️ 暴雨濕地" };
+    const strategyNames = { attack: "🔥 激進進攻", balanced: "⚖️ 平衡穩健", conserve: "🛡️ 保胎長跑", gamble: "🎲 安全車賭徒" };
 
-    // Render Gallery 1-22
-    const galleryGrid = document.getElementById("galleryGrid");
-    function renderGallery(filter) {
-      const items = filter === "all" ? galleryData : galleryData.filter(i => i.team === filter);
-      galleryGrid.innerHTML = items.map(item => `
-        <article class="photo-card">
-          <div class="photo-visual" onclick="openLightbox('${item.imgUrl}', '${item.num}｜${item.title}', '${item.teamName}（Wikimedia Commons CC 授權實車照）')">
-            <span class="photo-num">${item.num}</span>
-            <span class="photo-era">${item.era}</span>
-            <img src="${item.imgUrl}" alt="${item.title}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" />
+    const simCarSelect = document.getElementById("simCarSelect");
+    const simCircuitSelect = document.getElementById("simCircuitSelect");
+    const simCarPreview = document.getElementById("simCarPreview");
+    const simCircuitDesc = document.getElementById("simCircuitDesc");
+
+    // Populate Car Select with Optgroups
+    const groups = [...new Set(simCarsData.map(c => c.group))];
+    simCarSelect.innerHTML = groups.map(g => `
+      <optgroup label="${g}">
+        ${simCarsData.filter(c => c.group === g).map(c => `<option value="${c.id}">${c.team} — ${c.car}</option>`).join("")}
+      </optgroup>
+    `).join("");
+
+    simCircuitSelect.innerHTML = simCircuitsData.map(c => `<option value="${c.id}">${c.name}｜${c.country} (${c.laps} 圈)</option>`).join("");
+
+    function renderCarPreview() {
+      const car = simCarsData.find(c => c.id === simCarSelect.value) || simCarsData[0];
+      simCarPreview.innerHTML = `
+        <div class="sim-preview-top">
+          <div class="sim-preview-thumb">
+            <img src="${car.imgUrl}" alt="${car.car}" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
             <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:1;">
-              ${item.svg}
+              ${makeCarSVG(car.color, "#141822", "#ffffff", car.id.toUpperCase())}
             </div>
           </div>
-          <div class="photo-body">
-            <span class="team-tag" style="color:${item.color}">${item.teamName}</span>
-            <h3 class="photo-title">${item.title}</h3>
-            <p class="photo-text">${item.desc}</p>
-            <div class="photo-meta">
-              <span>${item.metaLeft}</span>
-              <span>${item.metaRight}</span>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-    renderGallery("all");
-
-    document.getElementById("galleryFilters").addEventListener("click", (e) => {
-      if (!e.target.classList.contains("filter-btn")) return;
-      document.querySelectorAll("#galleryFilters .filter-btn").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      renderGallery(e.target.dataset.filter);
-    });
-
-    // Render 2026 Full 11 Teams Encyclopedia
-    const encyclopediaGrid = document.getElementById("encyclopediaGrid");
-    function renderEncyclopedia(puFilter) {
-      const items = puFilter === "all" ? encyclopediaData : encyclopediaData.filter(x => x.pu === puFilter);
-      encyclopediaGrid.innerHTML = items.map(c => `
-        <article class="photo-card">
-          <div class="photo-visual" onclick="openLightbox('${c.imgUrl}', '${c.chassis}', '${c.team}｜${c.drivers}')">
-            <span class="photo-num" style="border-color:${c.color};">${c.chassis}</span>
-            <span class="photo-era">${c.pu} 動力</span>
-            <img src="${c.imgUrl}" alt="${c.chassis}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" />
-            <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:1;">
-              ${makeCarSVG(c.color, "#141822", "#ffffff", c.chassis.split(" ").pop())}
-            </div>
-          </div>
-          <div class="photo-body">
-            <span class="team-tag" style="color:${c.color}">${c.team}</span>
-            <h3 class="photo-title">${c.chassis}</h3>
-            <p class="photo-text">${c.desc}</p>
-            <div class="spec-badges">
-              <span class="spec-pill">車手：${c.drivers}</span>
-              <span class="spec-pill">動力：${c.puFull}</span>
-              <span class="spec-pill" style="color:${c.color}; font-weight:700;">${c.status}</span>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-    renderEncyclopedia("all");
-
-    document.getElementById("puFilters").addEventListener("click", (e) => {
-      if (!e.target.classList.contains("filter-btn")) return;
-      document.querySelectorAll("#puFilters .filter-btn").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      renderEncyclopedia(e.target.dataset.pu);
-    });
-
-    // Brand History
-    const brandTabs = document.getElementById("brandTabs");
-    const brandDetail = document.getElementById("brandDetail");
-    function renderBrandDetail(id) {
-      const b = brandsData.find(x => x.id === id) || brandsData[0];
-      brandDetail.style.borderTop = `4px solid ${b.color}`;
-      brandDetail.innerHTML = `
-        <div>
-          <span class="team-tag" style="color:${b.color}">${b.tag}｜首秀：${b.debut}</span>
-          <h3 style="font-size:1.6rem; margin:6px 0 10px;">${b.name} <span style="font-size:1rem; color:var(--text-muted);">(${b.cnName})</span></h3>
-          <p style="color:var(--text-muted); font-size:0.94rem;">${b.summary}</p>
-          <div class="brand-kpis">
-            ${b.kpis.map(k => `<div class="kpi-item"><div class="num" style="color:${b.color}">${k.num}</div><div class="lbl">${k.lbl}</div></div>`).join("")}
+          <div>
+            <span class="team-tag" style="color:${car.color}">${car.team}</span>
+            <div style="font-weight:800; font-size:1rem; color:#fff;">${car.car}</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">${car.group}</div>
           </div>
         </div>
-        <div>
-          <h4 style="margin-bottom:14px; font-size:1rem;">F1 參賽歷史關鍵里程碑</h4>
-          <ul class="timeline-list">${b.timeline.map(t => `<li>${t}</li>`).join("")}</ul>
+        <div class="sim-stat-grid">
+          <div class="sim-stat-row">
+            <div class="sim-stat-head"><span>動力單元輸出</span><strong>${car.power}</strong></div>
+            <div class="sim-bar-bg"><div class="sim-bar-fill" style="width:${car.power}%; background:${car.color};"></div></div>
+          </div>
+          <div class="sim-stat-row">
+            <div class="sim-stat-head"><span>空力與過彎</span><strong>${car.aero}</strong></div>
+            <div class="sim-bar-bg"><div class="sim-bar-fill" style="width:${car.aero}%; background:${car.color};"></div></div>
+          </div>
+          <div class="sim-stat-row">
+            <div class="sim-stat-head"><span>ERS / 超車爆發</span><strong>${car.ers}</strong></div>
+            <div class="sim-bar-bg"><div class="sim-bar-fill" style="width:${car.ers}%; background:#00d2be;"></div></div>
+          </div>
+          <div class="sim-stat-row">
+            <div class="sim-stat-head"><span>機械妥善率</span><strong>${car.reliability}</strong></div>
+            <div class="sim-bar-bg"><div class="sim-bar-fill" style="width:${car.reliability}%; background:#f5c542;"></div></div>
+          </div>
         </div>
       `;
     }
 
-    brandTabs.innerHTML = brandsData.map((b, i) => `
-      <button class="brand-tab ${i === 0 ? 'active' : ''}" data-brand="${b.id}" style="--active-color:${b.color}">
-        <strong style="color:${b.color}">${b.name}</strong>
-        <span>${b.cnName}｜${b.tag}</span>
-      </button>
-    `).join("");
-    renderBrandDetail("ferrari");
-
-    brandTabs.addEventListener("click", (e) => {
-      const btn = e.target.closest(".brand-tab");
-      if (!btn) return;
-      document.querySelectorAll(".brand-tab").forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-      renderBrandDetail(btn.dataset.brand);
-    });
-
-    // Calendar
-    const calendarBody = document.getElementById("calendarBody");
-    function renderCalendar(mode) {
-      let rows = calendarData;
-      if (mode === "done") rows = calendarData.filter(r => r.status === "done");
-      if (mode === "upcoming") rows = calendarData.filter(r => r.status === "next");
-      if (mode === "sprint") rows = calendarData.filter(r => r.sprint);
-      calendarBody.innerHTML = rows.map(r => {
-        let badge = `<span class="status-pill status-done">已完賽</span>`;
-        if (r.status === "next") badge = `<span class="status-pill status-next">即將登場</span>`;
-        if (r.status === "cancel") badge = `<span class="status-pill status-cancel">已取消</span>`;
-        const sprintBadge = r.sprint ? `<span class="status-pill status-sprint">Sprint 衝刺賽</span>` : "";
-        return `<tr><td><strong>${r.round}</strong></td><td><strong>${r.gp}</strong></td><td style="color:var(--text-muted)">${r.circuit}</td><td>${r.date}</td><td>${badge}${sprintBadge}</td><td><strong>${r.winner}</strong></td></tr>`;
-      }).join("");
+    function renderCircuitPreview() {
+      const cir = simCircuitsData.find(c => c.id === simCircuitSelect.value) || simCircuitsData[0];
+      simCircuitDesc.textContent = `賽道特性：${cir.desc}`;
     }
-    renderCalendar("all");
 
-    document.getElementById("calendarFilters").addEventListener("click", (e) => {
-      if (!e.target.classList.contains("filter-btn")) return;
-      document.querySelectorAll("#calendarFilters .filter-btn").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      renderCalendar(e.target.dataset.cal);
+    simCarSelect.addEventListener("change", renderCarPreview);
+    simCircuitSelect.addEventListener("change", renderCircuitPreview);
+    renderCarPreview();
+    renderCircuitPreview();
+
+    // Option chip handlers
+    let simStateConfig = { weather: "dry", grid: 5, strategy: "balanced" };
+    function bindChipGroup(groupId, key, parseNum = false) {
+      document.getElementById(groupId).addEventListener("click", (e) => {
+        const btn = e.target.closest(".sim-chip");
+        if (!btn) return;
+        document.querySelectorAll(`#${groupId} .sim-chip`).forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        simStateConfig[key] = parseNum ? Number(btn.dataset.val) : btn.dataset.val;
+      });
+    }
+    bindChipGroup("simWeatherGroup", "weather");
+    bindChipGroup("simGridGroup", "grid", true);
+    bindChipGroup("simStrategyGroup", "strategy");
+
+    // Live Race State
+    let simRunning = false;
+    let simTimer = null;
+    let simFastForward = false;
+    let simRun = null;
+
+    const simStartBtn = document.getElementById("simStartBtn");
+    const simFastBtn = document.getElementById("simFastBtn");
+    const simErsBtn = document.getElementById("simErsBtn");
+    const simPitBtn = document.getElementById("simPitBtn");
+    const simLog = document.getElementById("simLog");
+    const simLapBadge = document.getElementById("simLapBadge");
+    const simReadyTag = document.getElementById("simReadyTag");
+    const simProgressFill = document.getElementById("simProgressFill");
+    const simDecisionBox = document.getElementById("simDecisionBox");
+    const simResultCard = document.getElementById("simResultCard");
+
+    function appendLog(msg, type = "info") {
+      const div = document.createElement("div");
+      div.className = `log-entry ${type}`;
+      div.innerHTML = msg;
+      simLog.appendChild(div);
+      simLog.scrollTop = simLog.scrollHeight;
+    }
+
+    function updateHUD() {
+      if (!simRun) return;
+      document.getElementById("hudPos").textContent = simRun.dnf ? "DNF" : `P${simRun.pos}`;
+      document.getElementById("hudTyre").textContent = `${Math.max(0, Math.round(simRun.tyre))}%`;
+      document.getElementById("hudTyre").style.color = simRun.tyre < 30 ? "#ff6b6b" : "#fff";
+      document.getElementById("hudErs").textContent = `${Math.max(0, Math.round(simRun.ers))}%`;
+      document.getElementById("hudOvertakes").textContent = simRun.overtakes;
+      simLapBadge.textContent = `Lap ${simRun.currentLap} / ${simRun.circuit.laps}`;
+      simProgressFill.style.width = `${(simRun.currentLap / simRun.circuit.laps) * 100}%`;
+    }
+
+    // ERS Boost Button
+    simErsBtn.addEventListener("click", () => {
+      if (!simRun || simRun.finished || simRun.ers < 30) return;
+      simRun.ers -= 30;
+      simRun.ersBoosts++;
+      const gain = Math.random() < 0.78 ? 1 : 0;
+      if (gain && simRun.pos > 1) {
+        simRun.pos -= 1;
+        simRun.overtakes += 1;
+        appendLog(`⚡ <strong>[Lap ${simRun.currentLap}] ERS 超車模式啟動！</strong> 完美鎖定尾流超越前車，進佔 <strong>P${simRun.pos}</strong>！`, "good");
+      } else {
+        simRun.paceBonus += 2.5;
+        appendLog(`⚡ <strong>[Lap ${simRun.currentLap}] 釋放 ERS 全力推進！</strong> 單圈速度大幅提升，拉近與前車距離！`, "info");
+      }
+      if (simRun.ers < 30) simErsBtn.disabled = true;
+      updateHUD();
     });
 
-    // Standings
-    document.getElementById("driverStandings").innerHTML = driversData.map(d => `
-      <div class="standing-row">
-        <div class="standing-top">
-          <div><span class="pos-num">${d.pos}</span><strong>${d.name}</strong> <span style="color:var(--text-muted); font-size:0.81rem;">${d.team}</span> ${d.note ? `<span style="font-size:0.75rem; color:var(--gold); margin-left:4px;">${d.note}</span>` : ""}</div>
-          <strong>${d.pts} 分</strong>
-        </div>
-        <div class="pts-bar-wrap"><div class="pts-bar" style="width:${(d.pts / 427) * 100}%; background:${d.color};"></div></div>
-      </div>
-    `).join("");
+    // Manual Pit Button
+    simPitBtn.addEventListener("click", () => {
+      if (!simRun || simRun.finished || simRun.pitCount >= 2) return;
+      performPitStop("主動進站換上全新軟胎");
+    });
 
-    document.getElementById("constructorStandings").innerHTML = constructorsData.map(c => `
-      <div class="standing-row">
-        <div class="standing-top">
-          <div><span class="pos-num">${c.pos}</span><strong>${c.name}</strong> ${c.note ? `<span style="font-size:0.75rem; color:#cbd5e1;">(${c.note})</span>` : ""}</div>
-          <strong>${c.pts} 分</strong>
-        </div>
-        <div class="pts-bar-wrap"><div class="pts-bar" style="width:${Math.max((c.pts / 709) * 100, c.pts > 0 ? 2 : 0)}%; background:${c.color};"></div></div>
-      </div>
-    `).join("");
-  </script>
-</body>
-</html>
+    function performPitStop(reasonText, isSafetyCar = false) {
+      simRun.pitCount++;
+      simRun.tyre = 100;
+      const pitCrewFast = Math.random() < 0.85;
+      const loss = isSafetyCar ? (pitCrewFast ? 1 : 2) : (pitCrewFast ? 2 : 4);
+      const oldPos = simRun.pos;
+      simRun.pos = Math.min(20, simRun.pos + loss);
+      if (pitCrewFast) {
+        simRun.paceBonus += isSafetyCar ? 4.5 : 2.5;
+        appendLog(`🔧 <strong>[Lap ${simRun.currentLap}] ${reasonText}：</strong> 車隊技師完成 <strong>2.2 秒極速換胎</strong>！（P${oldPos} → P${simRun.pos}，全新輪胎獲得巨大速度優勢）`, isSafetyCar ? "good" : "info");
+      } else {
+        simRun.paceBonus += 1.0;
+        appendLog(`🔧 <strong>[Lap ${simRun.currentLap}] ${reasonText}：</strong> 氣動螺絲微幅卡住耗時 4.3 秒（P${oldPos} → P${simRun.pos}），但新胎仍有助後段反攻。`, "warn");
+      }
+      if (simRun.pitCount >= 2) simPitBtn.disabled = true;
+      updateHUD();
+    }
+
+    function saveSimRecord(record) {
+      const list = JSON.parse(localStorage.getItem("f1_sim_records_v1") || "[]");
+      list.unshift(record);
+      localStorage.setItem("f1_sim_records_v1", JSON.stringify(list.slice(0, 30)));
+      renderSimLeaderboard();
+    }
+
+    function renderSimLeaderboard() {
+      const list = JSON.parse(localStorage.getItem("f1_sim_records_v1") || "[]");
+      const tbody = document.getElementById("simHistoryBody");
+      const summary = document.getElementById("simCareerSummary");
+
+      if (!list.length) {
+        summary.textContent = "尚未進行模擬賽事，快去發動你的第一場大獎賽吧！";
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:20px;">尚無模擬戰績紀錄</td></tr>`;
+        return;
+      }
+
+      const totalFia = list.reduce((a, b) => a + b.fiaPts, 0);
+      const wins = list.filter(x => x.finalPos === 1).length;
+      const podiums = list.filter(x => x.finalPos <= 3 && !x.dnf).length;
+      const bestScore = Math.max(...list.map(x => x.simScore));
+      summary.innerHTML = `累積出賽 <strong>${list.length}</strong> 場｜分站冠軍 <strong>${wins}</strong> 次｜頒獎台 <strong>${podiums}</strong> 次｜累積 FIA 積分 <strong style="color:var(--mercedes);">${totalFia} 分</strong>｜最高模擬戰力評分 <strong style="color:var(--gold);">${bestScore}</strong>`;
+
+      tbody.innerHTML = list.map((r, idx) => `
+        <tr>
+          <td><strong>#${list.length - idx}</strong></td>
+          <td><span style="color:${r.color}; font-weight:800;">●</span> <strong>${r.car}</strong><br><span style="font-size:0.76rem; color:var(--text-muted);">${r.team}</span></td>
+          <td>${r.circuit}<br><span style="font-size:0.76rem; color:var(--text-muted);">${r.weather}</span></td>
+          <td>P${r.startGrid} → <strong style="color:${r.finalPos === 1 ? 'var(--gold)' : '#fff'}">${r.dnf ? 'DNF' : 'P' + r.finalPos}</strong></td>
+          <td><strong style="color:var(--mercedes);">+${r.fiaPts} 分</strong>${r.fastestLap ? ' <span style="font-size:0.72rem; color:#c084fc;">⚡FL</span>' : ''}</td>
+          <td><strong>${r.simScore}</strong></td>
+          <td><span class="status-pill" style="background:rgba(245,197,66,0.16); color:var(--gold);">${r.grade}</span></td>
+        </tr>
+      `).join("");
+    }
+    renderSimLeaderboard();
+
+    document.getElementById("simClearBtn").addEventListener("click", () => {
+      localStorage.removeItem("f1_sim_records_v1");
+      renderSimLeaderboard();
+    });
+
+    function finishRace() {
+      simRunning = false;
+      simRun.finished = true;
+      simStartBtn.disabled = false;
+      simFastBtn.disabled = false;
+      simErsBtn.disabled = true;
+      simPitBtn.disabled = true;
+      simDecisionBox.classList.remove("show");
+      simReadyTag.textContent = "完賽結算";
+      simReadyTag.className = "status-pill status-done";
+
+      // Final FIA points + Fastest Lap check
+      let fiaPts = (!simRun.dnf && simRun.pos <= 10) ? fiaPointsTable[simRun.pos - 1] : 0;
+      const gotFastestLap = !simRun.dnf && simRun.pos <= 10 && (simRun.paceBonus >= 4 || (simRun.car.power + simRun.ersBoosts * 3) > 96) && Math.random() < 0.65;
+      if (gotFastestLap) {
+        fiaPts += 1;
+        appendLog(`⚡ <strong>方格旗前捷報：</strong> 你跑出了全場最快單圈（Fastest Lap），額外獲得 <strong>+1 FIA 積分</strong>！`, "good");
+      }
+
+      // Compute Simulator Score
+      let simScore = 0;
+      const gridGain = simRun.dnf ? 0 : Math.max(0, simRun.startGrid - simRun.pos);
+      if (!simRun.dnf) {
+        simScore += Math.max(80, (21 - simRun.pos) * 35); // max 700 for P1
+        simScore += simRun.overtakes * 28;
+        simScore += gridGain * 18;
+        simScore += simRun.strategyBonus;
+        if (gotFastestLap) simScore += 60;
+        if (simRun.incidents === 0) simScore += 50;
+      } else {
+        simScore = 80 + simRun.overtakes * 15;
+      }
+
+      let grade = "D";
+      if (!simRun.dnf) {
+        if (simScore >= 850 || (simRun.pos === 1 && simScore >= 750)) grade = "S";
+        else if (simScore >= 680) grade = "A";
+        else if (simScore >= 500) grade = "B";
+        else if (simScore >= 320) grade = "C";
+      }
+
+      const headline = simRun.dnf
+        ? `遺憾退賽 (DNF)｜機械故障停在賽道旁`
+        : (simRun.pos === 1 ? `🏆 奪得分站冠軍！P1 衝線` : (simRun.pos <= 3 ? `🍾 登上頒獎台！P${simRun.pos} 完賽` : `🏁 P${simRun.pos} 順利完賽`));
+
+      document.getElementById("resHeadline").textContent = headline;
+      document.getElementById("resSub").textContent = `${simRun.car.team} ${simRun.car.car} ＠ ${simRun.circuit.name}｜獲得 FIA 積分：+${fiaPts} 分｜模擬戰力總分：${simScore} 分`;
+      document.getElementById("resGrade").textContent = grade;
+
+      document.getElementById("resBreakdown").innerHTML = `
+        <span class="spec-pill">起跑 P${simRun.startGrid} → 完賽 ${simRun.dnf ? 'DNF' : 'P' + simRun.pos}</span>
+        <span class="spec-pill">超車次數：${simRun.overtakes} 次</span>
+        <span class="spec-pill">進站次數：${simRun.pitCount} 次</span>
+        <span class="spec-pill">FIA 積分：+${fiaPts} 分</span>
+        ${gotFastestLap ? '<span class="spec-pill" style="color:#c084fc; font-weight:700;">⚡ 最快單圈 +1 分</span>' : ''}
+        <span class="spec-pill" style="color:var(--gold); font-weight:700;">綜合戰力：${simScore} 分 (${grade} 級)</span>
+      `;
+
+      simResultCard.classList.add("show");
+      appendLog(`🏁 <strong>比賽結束！</strong> 最終成績 <strong>${simRun.dnf ? 'DNF' : 'P' + simRun.pos}</strong>，獲得 FIA 積分 <strong>+${fiaPts} 分</strong>，模擬戰力評分 <strong>${simScore} 分（${grade} 級）</strong>！`, simRun.pos <= 3 ? "good" : "info");
+
+      saveSimRecord({
+        team: simRun.car.team,
+        car: simRun.car.car,
+        color: simRun.car.color,
+        circuit: simRun.circuit.name,
+        weather: weatherLabels[simRun.weather],
+        startGrid: simRun.startGrid,
+        finalPos: simRun.pos,
+        dnf: simRun.dnf,
+        fiaPts,
+        fastestLap: gotFastestLap,
+        simScore,
+        grade
+      });
+    }
+
+    function runSimulation(instantMode = false) {
+      if (simRunning) return;
+      const car = simCarsData.find(c => c.id === simCarSelect.value) || simCarsData[0];
+      const circuit = simCircuitsData.find(c => c.id === simCircuitSelect.value) || simCircuitsData[0];
+      const { weather, grid, strategy } = simStateConfig;
+
+      // Track-weighted car score (approx 75 - 98)
+      const carRating = car.power * circuit.powerW + car.aero * circuit.aeroW + car.ers * circuit.ersW;
+
+      simRun = {
+        car, circuit, weather,
+        startGrid: grid,
+        pos: grid,
+        strategy,
+        currentLap: 0,
+        tyre: 100,
+        ers: 100,
+        overtakes: 0,
+        pitCount: 0,
+        ersBoosts: 0,
+        paceBonus: strategy === "attack" ? 2.5 : (strategy === "conserve" ? -1.0 : 0.8),
+        strategyBonus: 0,
+        incidents: 0,
+        dnf: false,
+        finished: false
+      };
+
+      simRunning = true;
+      simFastForward = instantMode;
+      simStartBtn.disabled = true;
+      simFastBtn.disabled = instantMode;
+      simErsBtn.disabled = instantMode;
+      simPitBtn.disabled = instantMode;
+      simResultCard.classList.remove("show");
+      simDecisionBox.classList.remove("show");
+      simReadyTag.textContent = "比賽進行中";
+      simReadyTag.className = "status-pill status-next";
+      simLog.innerHTML = "";
+
+      appendLog(`🚦 <strong>五盞紅燈熄滅，比賽開始！</strong> 駕駛 <strong>${car.car}</strong> 從 <strong>P${grid}</strong> 起跑，賽道：${circuit.name}（${weatherLabels[weather]}，${strategyNames[strategy]}）。`, "info");
+      updateHUD();
+
+      const totalLaps = circuit.laps;
+      const milestones = [
+        { lap: 1, phase: "start" },
+        { lap: Math.round(totalLaps * 0.22), phase: "early" },
+        { lap: Math.round(totalLaps * 0.45), phase: "decision" },
+        { lap: Math.round(totalLaps * 0.68), phase: "late" },
+        { lap: Math.round(totalLaps * 0.88), phase: "reliability" },
+        { lap: totalLaps, phase: "finish" }
+      ];
+
+      let stepIdx = 0;
+
+      function processNextStep() {
+        if (!simRunning || simRun.dnf) return;
+        const step = milestones[stepIdx];
+        simRun.currentLap = step.lap;
+
+        // Tyre wear per phase
+        const wearRate = strategy === "attack" ? 26 : (strategy === "conserve" ? 15 : 20);
+        if (stepIdx > 0) simRun.tyre = Math.max(8, simRun.tyre - wearRate);
+
+        if (step.phase === "start") {
+          const launchRoll = (carRating - 85) * 0.35 + (strategy === "attack" ? 3 : 0) + (Math.random() * 10 - 4);
+          if (launchRoll > 3 && simRun.pos > 1) {
+            const gain = Math.min(simRun.pos - 1, launchRoll > 7 ? 3 : 2);
+            simRun.pos -= gain;
+            simRun.overtakes += gain;
+            appendLog(`🔥 <strong>[Lap 1 起跑搶位]</strong> 離合器釋放完美！第 1 彎外側連續超越 ${gain} 部賽車，躍升至 <strong>P${simRun.pos}</strong>！`, "good");
+          } else if (launchRoll < -2 && simRun.pos < 18) {
+            simRun.pos += 1;
+            appendLog(`⚠️ <strong>[Lap 1 起跑擠壓]</strong> 起步輪胎略微空轉，進第 1 彎時退至 <strong>P${simRun.pos}</strong>。`, "warn");
+          } else {
+            appendLog(`🏁 <strong>[Lap 1 起跑]</strong> 守住 <strong>P${simRun.pos}</strong> 順利通過混亂的第 1 彎，緊咬前方車陣！`, "info");
+          }
+        }
+
+        else if (step.phase === "early") {
+          const wetFactor = (weather === "wet" || weather === "mixed") ? (car.aero - 85) * 0.25 : 0;
+          const paceScore = (carRating - 85) * 0.4 + simRun.paceBonus + wetFactor + (Math.random() * 10 - 4.5);
+          const overtakeCap = Math.max(1, Math.round(2 * circuit.overtakeDiff));
+          if (paceScore > 2.5 && simRun.pos > 1) {
+            const gain = Math.min(simRun.pos - 1, paceScore > 6 ? overtakeCap : 1);
+            simRun.pos -= gain;
+            simRun.overtakes += gain;
+            appendLog(`💨 <strong>[Lap ${step.lap} 主動空力超車]</strong> 開啟低阻力模式於直道尾端強勢制動超越對手，目前排名 <strong>P${simRun.pos}</strong>！`, "good");
+          } else if (paceScore < -2 && simRun.pos < 19) {
+            simRun.pos += 1;
+            appendLog(`🛡️ <strong>[Lap ${step.lap} 防守失利]</strong> 輪胎溫度偏高，遭到後方 DRS 強襲讓出位置，暫居 <strong>P${simRun.pos}</strong>。`, "warn");
+          } else {
+            appendLog(`⏱️ <strong>[Lap ${step.lap} 穩定巡航]</strong> 圈速極為穩定，目前緊追在 <strong>P${simRun.pos}</strong> 位置等待進站窗口。`, "info");
+          }
+        }
+
+        else if (step.phase === "decision") {
+          const isRainEvent = (weather === "mixed" || weather === "wet") && Math.random() < 0.65;
+          const decisionTitle = isRainEvent
+            ? "🌧️ 突發情境：賽道局部降雨加劇，路面開始積水！"
+            : "🚨 突發情境：前方中游賽車擦撞護欄，安全車 (Safety Car) 出動！";
+          const decisionDesc = isRainEvent
+            ? "Pit Wall 詢問是否趁雨勢擴大前立即進站換上半雨胎 (Intermediates)，還是留在場上賭雨勢很快停止？"
+            : "車距全部壓縮！此時進站只需損失極少時間（Undercut 良機），要立刻進站換新胎還是留在場上搶佔賽道位置？";
+
+          if (simFastForward) {
+            // Auto resolve based on strategy
+            if (strategy === "gamble" || strategy === "attack" || isRainEvent || simRun.tyre < 65) {
+              simRun.strategyBonus += 75;
+              performPitStop(isRainEvent ? "果斷換上半雨胎" : "利用安全車進站換胎", true);
+            } else {
+              simRun.strategyBonus += 35;
+              if (simRun.pos > 2) { simRun.pos -= 1; simRun.overtakes += 1; }
+              appendLog(`🛡️ <strong>[Lap ${step.lap} 策略選擇]</strong> 選擇留在場上佔據 Track Position，趁對手進站升至 <strong>P${simRun.pos}</strong>！`, "info");
+            }
+          } else {
+            // Pause briefly for live user decision (4s timeout)
+            updateHUD();
+            document.getElementById("simDecisionTitle").textContent = decisionTitle;
+            document.getElementById("simDecisionDesc").textContent = decisionDesc;
+            const optA = document.getElementById("decisionOptA");
+            const optB = document.getElementById("decisionOptB");
+            optA.textContent = isRainEvent ? "🔧 立即進站換半雨胎" : "🔧 趁安全車進站換新胎";
+            optB.textContent = "🛡️ 留在場上搶佔名次";
+            simDecisionBox.classList.add("show");
+
+            let resolved = false;
+            const autoTimer = setTimeout(() => {
+              if (!resolved) resolveDecision("auto");
+            }, 4200);
+
+            function resolveDecision(choice) {
